@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Additional Information</title>
+    {% load static %} 
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <h1 class="site-title">Образовательная Платформа</h1>
+            <nav>
+                <ul>
+                    <li><a href="assignments/">Страница тестирования</a></li>
+                    <li><a href="#">Задания</a></li>
+                    <li><a href="#">Результаты</a></li>
+                    <li><a href="#">Материалы курса</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>Дополнительная информация</h1>
+            
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Assignment ID</th>
+                        <th>Result</th>
+                        <th>Points</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in additionally %}
+                    <tr>
+                        <td>{{ item.student.id }}</td>
+                        <td>{{ item.assignment.id }}</td>
+                        <td>{{ item.result }}</td>
+                        <td>{{ item.points }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">No additional information available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <a href="#" class="btn">Go Back</a>
+            <a href="#" class="btn btn-secondary">Add New Entry</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>Свяжитесь с нами:</p>
+            <p>Email: support@education.com</p>
+        </div>
+    </footer>
+</body>
+</html>

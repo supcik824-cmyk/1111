@@ -1,0 +1,158 @@
+<!-- templates/home.html -->
+{% extends 'base.html' %}
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <h1 class="display-4 mb-3">
+            <i class="bi bi-kanban text-primary"></i> Управление проектами
+        </h1>
+        <p class="lead mb-4">Создавайте проекты, управляйте задачами и контролируйте процессы в команде.</p>
+
+        {% if user.is_authenticated %}
+            <div class="row g-3 mb-4">
+                <div class="col-sm-6">
+                    <div class="card bg-primary text-white text-center h-100">
+                        <div class="card-body">
+                            <h2 class="display-4">{{ projects.count }}</h2>
+                            <p class="mb-0">Активных проектов</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="card bg-success text-white text-center h-100">
+                        <div class="card-body">
+                            <h2 class="display-4">{{ tasks.count }}</h2>
+                            <p class="mb-0">Последних задач</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 mb-4">
+                <a href="{% url 'projects:list' %}" class="btn btn-primary">
+                    <i class="bi bi-folder"></i> Все проекты
+                </a>
+                <a href="{% url 'projects:create' %}" class="btn btn-success">
+                    <i class="bi bi-plus-circle"></i> Создать проект
+                </a>
+            </div>
+
+            {% if tasks %}
+                <h4 class="mb-3"><i class="bi bi-list-task"></i> Последние задачи</h4>
+                <div class="list-group">
+                    {% for task in tasks %}
+                        <a href="{% url 'projects:detail' task.project.pk %}" class="list-group-item list-group-item-action">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-{% if task.status == 'new' %}secondary{% elif task.status == 'in_progress' %}primary{% elif task.status == 'review' %}warning{% else %}success{% endif %} me-2">
+                                        {{ task.get_status_display }}
+                                    </span>
+                                    <span class="badge bg-{% if task.priority == 'low' %}success{% elif task.priority == 'medium' %}warning{% elif task.priority == 'high' %}danger{% else %}danger bg-opacity-75{% endif %} me-2">
+                                        {{ task.get_priority_display }}
+                                    </span>
+                                    {{ task.title }}
+                                </div>
+                                <small class="text-muted">
+                                    <i class="bi bi-folder"></i> {{ task.project.name }}
+                                </small>
+                            </div>
+                        </a>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-4">
+                    <i class="bi bi-inbox" style="font-size: 3rem; color: #dee2e6;"></i>
+                    <p class="text-muted mt-2">У вас пока нет задач</p>
+                </div>
+            {% endif %}
+
+        {% else %}
+            <div class="mt-4">
+                <a href="{% url 'login' %}" class="btn btn-primary btn-lg me-2">
+                    <i class="bi bi-box-arrow-in-right"></i> Войти
+                </a>
+                <a href="{% url 'register' %}" class="btn btn-success btn-lg">
+                    <i class="bi bi-person-plus"></i> Зарегистрироваться
+                </a>
+            </div>
+
+            <div class="mt-5 p-4 bg-light rounded-3">
+                <h5><i class="bi bi-info-circle text-primary"></i> Что даёт регистрация?</h5>
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Создание проектов</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Управление задачами</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Назначение исполнителей</li>
+                            <li><i class="bi bi-check-circle-fill text-success"></i> Уведомления</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <i class="bi bi-info-circle"></i> Быстрый старт
+            </div>
+            <div class="card-body">
+                <ol class="list-unstyled">
+                    <li class="mb-2 d-flex align-items-center">
+                        <span class="badge bg-primary me-2">1</span>
+                        {% if user.is_authenticated %}Создайте{% else %}Зарегистрируйтесь{% endif %} проект
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                        <span class="badge bg-primary me-2">2</span>
+                        Добавьте участников
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                        <span class="badge bg-primary me-2">3</span>
+                        Создавайте задачи
+                    </li>
+                    <li class="d-flex align-items-center">
+                        <span class="badge bg-primary me-2">4</span>
+                        Отслеживайте прогресс
+                    </li>
+                </ol>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'projects:create' %}" class="btn btn-success w-100 mt-3">
+                        <i class="bi bi-plus-circle"></i> Создать проект
+                    </a>
+                {% else %}
+                    <a href="{% url 'register' %}" class="btn btn-success w-100 mt-3">
+                        <i class="bi bi-person-plus"></i> Начать сейчас
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if user.is_authenticated %}
+            <div class="card mt-3 shadow-sm">
+                <div class="card-header bg-secondary text-white">
+                    <i class="bi bi-people"></i> Ваша команда
+                </div>
+                <div class="card-body">
+                    <p class="text-muted small">Участники ваших проектов</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for member in project_members %}
+                            <span class="badge bg-light text-dark border">
+                                <i class="bi bi-person-circle"></i> {{ member.user.username }}
+                            </span>
+                        {% empty %}
+                            <p class="text-muted small">Нет участников</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

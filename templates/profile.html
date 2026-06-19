@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль пользователя</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="navbar">
+            <h1 class="site-title">Образовательная Платформа</h1>
+            <nav>
+                <ul>
+                    <li><a href="assignments/">Тестирование</a></li>
+                    <li><a href="profile/">Профиль</a></li>
+                    <li><a href="logout/">Выход</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="profile-section">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <img src="{{ user.avatar.url }}" alt="Аватар" class="avatar">
+                    <h2>{{ user.username }}</h2>
+                    <p class="email">{{ user.email }}</p>
+                </div>
+
+                <div class="profile-details">
+                    <h3>Информация о пользователе</h3>
+                    <p><strong>Роль:</strong> {{ user.role }}</p>
+                    <p><strong>Дата регистрации:</strong> {{ user.date_joined }}</p>
+                    <p><strong>О себе:</strong> {{ user.bio }}</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Образовательная Платформа. Все права защищены.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,391 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Основной стиль страницы */
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f4f7fb;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%; /* добавлено для гарантии полной ширины */
+    min-height: 100vh;
+}
+
+/* Заголовки */
+h1, h2, h3, h4 {
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Навигационная панель */
+.navbar {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    width: 100%;  /* Убедитесь, что ширина панели 100% */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h1 {
+    font-size: 2.5em;
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Герой секция */
+.hero {
+    background-color: #0056b3;
+    color: white;
+    padding: 50px 0;
+    text-align: center;
+    width: 100%;  /* Добавлено для растягивания на всю ширину */
+}
+
+.hero h2 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+}
+
+/* Кнопки */
+.cta-button, .btn, .btn-primary, .btn-secondary {
+    font-weight: 600;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.cta-button {
+    background-color: #FF6347;
+    color: white;
+}
+
+.cta-button:hover {
+    background-color: #e5533c;
+}
+
+.btn {
+    background-color: #007BFF;
+    color: white;
+}
+
+.btn:hover {
+    background-color: #0056b3;
+}
+
+.btn-secondary {
+    background-color: #ddd;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background-color: #ccc;
+}
+
+/* Раздел фич */
+.features {
+    padding: 50px 20px;
+    text-align: center;
+    background-color: #fff;
+    width: 100%;  /* Убедитесь, что секция фич также растягивается на всю ширину */
+}
+
+.features h3 {
+    font-size: 2.2em;
+    margin-bottom: 40px;
+}
+
+.features-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.feature-item {
+    width: 30%;
+    margin: 20px;
+    text-align: center;
+}
+
+.feature-item img {
+    width: 100%;
+    border-radius: 50%;
+    margin-bottom: 20px;
+}
+
+.feature-item h4 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+.feature-item p {
+    font-size: 1em;
+    color: #666;
+}
+
+/* Секции с заданиями */
+.assignments-section h2 {
+    font-size: 2em;
+    color: #0044cc;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.assignments-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 20px;
+}
+
+.assignment-card {
+    background-color: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #007BFF;
+}
+
+.assignment-card h3 {
+    font-size: 1.5em;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.assignment-card p {
+    font-size: 1em;
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.assignment-details {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9em;
+    color: #555;
+    margin-bottom: 1rem;
+}
+
+.assignment-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Курс карточки */
+.course-card {
+    width: 30%;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: box-shadow 0.3s ease;
+}
+
+.course-card:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.course-card h3 {
+    font-size: 1.8em;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.course-card p {
+    font-size: 1.1em;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* Страница профиля */
+.profile-section {
+    width: 100%;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.profile-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profile-header {
+    text-align: center;
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ddd;
+}
+
+.profile-header h2 {
+    font-size: 26px;
+    font-weight: 600;
+    color: #333;
+    margin-top: 10px;
+}
+
+.email {
+    font-size: 16px;
+    color: #777;
+}
+
+.profile-details {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.profile-details h3 {
+    font-size: 22px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.profile-details p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.profile-details strong {
+    font-weight: 600;
+}
+
+/* Секция для материалов курсов */
+.materials, .assignments {
+    margin-top: 20px;
+}
+
+.materials h3, .assignments h3 {
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    color: #007BFF;
+}
+
+.materials ul, .assignments ul {
+    list-style: none;
+    padding: 0;
+}
+
+.materials li, .assignments li {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 15px;
+}
+
+.materials li p, .assignments li p {
+    font-size: 1em;
+    color: #666;
+}
+
+.materials li strong, .assignments li strong {
+    font-size: 1.2em;
+    color: #333;
+}
+
+.materials li p:before, .assignments li p:before {
+    content: "Status: ";
+    font-weight: bold;
+}
+
+/* Статусы */
+.status-completed {
+    color: #28a745;
+    font-weight: bold;
+}
+
+.status-not-completed {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+/* Страница с результатами */
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.results-table th, .results-table td {
+    padding: 15px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+.results-table th {
+    background-color: #f4f4f4;
+    font-weight: bold;
+    color: #333;
+}
+
+.results-table td {
+    font-size: 1.1em;
+    color: #666;
+}
+
+.results-table .view-details {
+    background-color: #28a745;
+}
+
+.results-table .view-details:hover {
+    background-color: #218838;
+}
+
+.results-table .view-results {
+    background-color: #ffc107;
+}
+
+.results-table .view-results:hover {
+    background-color: #e0a800;
+}
+
+
+footer {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px;
+    width: 100%;
+    text-align: center;
+    margin-top: auto;
+}
+
+footer .footer-content {
+    font-size: 14px;
+}

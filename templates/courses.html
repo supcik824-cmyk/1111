@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курсы</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <h1 class="site-title">Образовательная Платформа</h1>
+            <nav>
+                <ul>
+                    <li><a href="assignments/">Страница тестирования</a></li>
+                    <li><a href="courses/">Курсы</a></li>
+                    <li><a href="quizzes/">Задания</a></li>
+                    <li><a href="user-results/">Результаты</a></li>
+                    <li><a href="course-materials/">Материалы курса</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h1>Доступные курсы</h1>
+
+        <div class="courses-container">
+            {% for course in courses %}
+                <div class="course-card">
+                    <h3>{{ course.name }}</h3>
+                    <p>{{ course.description }}</p>
+                    <a href="{% url 'course_detail' course.id %}" class="btn">Перейти к заданиям</a>
+                </div>
+            {% empty %}
+                <p>Курсы пока не добавлены.</p>
+            {% endfor %}
+        </div>
+
+        <a href="#" class="btn-back">Назад</a>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>Свяжитесь с нами:</p>
+            <p>Email: support@education.com</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Результаты Тестов</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <h1 class="site-title">Образовательная Платформа</h1>
+            <nav>
+                <ul>
+                    <li><a href="assignments/">Страница тестирования</a></li>
+                    <li><a href="courses/">Курсы</a></li>
+                    <li><a href="quizzes/">Тесты</a></li>
+                    <li><a href="user-results/">Результаты</a></li>
+                    <li><a href="course-materials/">Материалы курса</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>Результаты Тестов</h1>
+
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Название Теста</th>
+                        <th>Дата Прохождения</th>
+                        <th>Оценка</th>
+                        <th>Статус</th>
+                        <th>Действие</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for result in results %}
+                    <tr>
+                        <td>{{ result.quiz.title }}</td>
+                        <td>{{ result.date_taken }}</td>
+                        <td>{{ result.score }} / {{ result.total_points }}</td>
+                        <td class="{% if result.is_completed %}status-completed{% else %}status-not-completed{% endif %}">
+                            {% if result.is_completed %}
+                                Завершено
+                            {% else %}
+                                Не завершено
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if result.is_completed %}
+                                <a href="{% url 'quiz_results' result.quiz.id %}" class="btn view-results">Посмотреть результаты</a>
+                            {% else %}
+                                <a href="{% url 'quiz_detail' result.quiz.id %}" class="btn view-details">Пройти тест</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">У вас нет пройденных тестов.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>Свяжитесь с нами:</p>
+            <p>Email: support@education.com</p>
+        </div>
+    </footer>
+</body>
+</html>

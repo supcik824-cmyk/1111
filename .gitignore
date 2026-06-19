@@ -1,0 +1,8 @@
+venv/
+db.sqlite3
+pycache/
+*.pyc
+.idea/
+.vscode/
+*.log
+.DS_Store

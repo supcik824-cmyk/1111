@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задания курсов</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <h1 class="site-title">Задания курсов</h1>
+            <nav>
+                <ul>
+                    <li><a href="/">Главная</a></li>
+                    <li><a href="courses/">Мои курсы</a></li>
+                    <li><a href="#">Профиль</a></li>
+                    <li><a href="#">Помощь</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="assignments-section">
+            <h2>Ваши задания</h2>
+            <div class="assignments-container">
+                <!-- Пример карточки задания -->
+                <div class="assignment-card">
+                    <h3>Задание 1: Введение в программирование</h3>
+                    <p>Это задание направлено на изучение основ программирования и написание первого кода на Python. </p>
+                    <div class="assignment-details">
+                        <span>Срок сдачи: 20 ноября 2024</span>
+                        <span>Статус: <strong>Не выполнено</strong></span>
+                    </div>
+                    <div class="assignment-actions">
+                        <a href="#" class="btn-primary">Выполнить задание</a>
+                        <a href="#" class="btn-secondary">Подробнее</a>
+                    </div>
+                </div>
+
+                <!-- Пример еще одной карточки задания -->
+                <div class="assignment-card">
+                    <h3>Задание 2: Основы веб-разработки</h3>
+                    <p>В этом задании вы изучите базовые концепции HTML и CSS, создавая простую веб-страницу.</p>
+                    <div class="assignment-details">
+                        <span>Срок сдачи: 25 ноября 2024</span>
+                        <span>Статус: <strong>В процессе</strong></span>
+                    </div>
+                    <div class="assignment-actions">
+                        <a href="#" class="btn-primary">Продолжить</a>
+                        <a href="#" class="btn-secondary">Подробнее</a>
+                    </div>
+                </div>
+
+                <!-- Добавьте больше заданий здесь по мере необходимости -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Образовательная Платформа. Все права защищены.</p>
+            <p>Email: support@education.com</p>
+        </div>
+    </footer>
+</body>
+</html>

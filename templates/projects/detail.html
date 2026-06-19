@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block title %}{{ project.name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-4">
+    <div>
+        <h1>{{ project.name }}</h1>
+        <p class="text-muted">{{ project.description }}</p>
+        <div class="d-flex gap-3">
+            <span><i class="bi bi-people"></i> {{ project.members.count }} участников</span>
+            <span><i class="bi bi-list-task"></i> {{ project.tasks.count }} задач</span>
+            {% if project.deadline %}
+                <span><i class="bi bi-calendar"></i> Дедлайн: {{ project.deadline|date:"d.m.Y" }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div>
+        <a href="{% url 'projects:update' project.pk %}" class="btn btn-outline-primary">
+            <i class="bi bi-pencil"></i>
+        </a>
+        <a href="{% url 'projects:delete' project.pk %}" class="btn btn-outline-danger">
+            <i class="bi bi-trash"></i>
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3>Задачи</h3>
+            <a href="{% url 'projects:task_create' project.pk %}" class="btn btn-sm btn-success">
+                <i class="bi bi-plus-circle"></i> Новая задача
+            </a>
+        </div>
+        
+        {% if tasks %}
+            <div class="list-group">
+                {% for task in tasks %}
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="badge bg-{% if task.status == 'new' %}secondary{% elif task.status == 'in_progress' %}primary{% elif task.status == 'review' %}warning{% else %}success{% endif %}">
+                                    {{ task.get_status_display }}
+                                </span>
+                                <span class="badge bg-{% if task.priority == 'low' %}success{% elif task.priority == 'medium' %}warning{% elif task.priority == 'high' %}danger{% else %}danger bg-opacity-75{% endif %}">
+                                    {{ task.get_priority_display }}
+                                </span>
+                                <strong>{{ task.title }}</strong>
+                                {% if task.assigned_to %}
+                                    <small class="text-muted">→ {{ task.assigned_to.username }}</small>
+                                {% endif %}
+                            </div>
+                            <div>
+                                {% if task.deadline %}
+                                    <small class="text-muted me-2">{{ task.deadline|date:"d.m.Y" }}</small>
+                                {% endif %}
+                                <form method="post" action="{% url 'projects:task_update' task.pk %}" class="d-inline">
+                                    {% csrf_token %}
+                                    <select name="status" class="form-select form-select-sm d-inline-block w-auto" onchange="this.form.submit()">
+                                        {% for status_value, status_label in task.STATUS_CHOICES %}
+                                            <option value="{{ status_value }}" {% if task.status == status_value %}selected{% endif %}>
+                                                {{ status_label }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                </form>
+                            </div>
+                        </div>
+                        {% if task.description %}
+                            <small class="text-muted d-block mt-1">{{ task.description|truncatewords:10 }}</small>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-muted">В этом проекте пока нет задач</p>
+        {% endif %}
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <i class="bi bi-people"></i> Участники
+            </div>
+            <div class="card-body">
+                {% for member in project.members.all %}
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span>
+                            <i class="bi bi-person-circle"></i> {{ member.user.username }}
+                        </span>
+                        <span class="badge bg-secondary">{{ member.get_role_display }}</span>
+                    </div>
+                {% empty %}
+                    <p class="text-muted">Нет участников</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

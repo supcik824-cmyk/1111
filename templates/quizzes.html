@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тесты</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <h1 class="site-title">Образовательная Платформа</h1>
+            <nav>
+                <ul>
+                    <li><a href="../assignments/">Страница тестирования</a></li>
+                    <li><a href="../courses/">Курсы</a></li>
+                    <li><a href="../quizzes/">Тесты</a></li>
+                    <li><a href="user-results/">Результаты</a></li>
+                    <li><a href="course-materials/">Материалы курса</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>Тесты</h1>
+            <p>Выберите тест для прохождения или просмотра результатов.</p>
+
+            <div class="quiz-list">
+                {% for quiz in quizzes %}
+                <section class="quiz-section">
+                    <h2>{{ quiz.title }}</h2>
+                    <p>{{ quiz.description }}</p>
+
+                    <div class="quiz-status">
+                        {% if quiz.is_completed %}
+                            <p>Статус: Завершено</p>
+                            <p>Оценка: {{ quiz.score }} / {{ quiz.total_points }}</p>
+                            <p>Дата прохождения: {{ quiz.date_taken }}</p>
+                        {% else %}
+                            <p>Статус: Не завершено</p>
+                            <p>Начните тест, чтобы проверить свои знания!</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="quiz-actions">
+                        {% if not quiz.is_completed %}
+                            <a href="{% url 'quiz_detail' quiz.id %}" class="btn">Пройти тест</a>
+                        {% else %}
+                            <a href="{% url 'quiz_results' quiz.id %}" class="btn">Просмотреть результаты</a>
+                        {% endif %}
+                    </div>
+                </section>
+                <hr>
+                {% empty %}
+                <p>Тесты пока недоступны.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>Свяжитесь с нами:</p>
+            <p>Email: support@education.com</p>
+        </div>
+    </footer>
+</body>
+</html>
